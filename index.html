@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" style="--accent:#dc2626">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BNPL & Payday True Cost · Free Open-Source Calculator</title>
+<meta name="description" content="Turn 'just a small fee' into a real APR for buy-now-pay-later and payday loans.">
+<meta property="og:title" content="BNPL & Payday True Cost">
+<meta property="og:description" content="Turn 'just a small fee' into a real APR for buy-now-pay-later and payday loans.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/bnpl-true-cost/">
+<meta property="og:image" content="https://essa-shakeel.github.io/bnpl-true-cost/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/bnpl-true-cost/assets/og.png">
+<meta name="theme-color" content="#dc2626">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dc2626'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#17 · Debt</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/bnpl-true-cost">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>BNPL & Payday True Cost</h1>
+    <p class="lead">Turn 'just a small fee' into a real APR for buy-now-pay-later and payday loans.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your loan</h2>
+      <div id="mode"></div>
+      <div id="bnpl">
+        <div class="row">
+          <label class="field"><span>Price ($)</span><input type="number" name="price" value="879" min="0" step="any"></label>
+          <label class="field"><span>Down payment ($)</span><input type="number" name="down" value="219.75" min="0" step="any"><small>Paid at checkout</small></label>
+        </div>
+        <div class="row">
+          <label class="field"><span>Installments</span><input type="number" name="installments" value="3" min="1" max="52" step="1"></label>
+          <label class="field"><span>Days between payments</span><input type="number" name="days" value="14" min="1" step="1"></label>
+        </div>
+        <div class="row">
+          <label class="field"><span>Upfront fee ($)</span><input type="number" name="upfront" value="4.99" min="0" step="any"></label>
+          <label class="field"><span>Late fee ($)</span><input type="number" name="lateFee" value="10" min="0" step="any"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="late"><span>Count one late payment (the first installment)</span></label>
+      </div>
+      <div id="payday" hidden>
+        <div class="row">
+          <label class="field"><span>Amount borrowed ($)</span><input type="number" name="amount" value="500" min="0" step="any"></label>
+          <label class="field"><span>Fee per $100</span><input type="number" name="feePer100" value="15" min="0" step="any"></label>
+        </div>
+        <label class="field"><span>Loan term (days)</span><input type="number" name="termDays" value="14" min="1" step="1"><small>Until the next payday</small></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p><strong>Buy now, pay later.</strong> The lender pays the price less your down payment on day 0, minus any upfront fee. You repay that amount in equal installments. The cash flows give a periodic rate <code>r</code> where the present value of the installments equals the cash received, found by bisection. A late fee is added to the installment it applies to.</p>
+    <p>The APR is <code>r x (365 / days between payments)</code>. The effective annual rate is <code>(1 + r)^(365 / days) - 1</code>, which shows the compounding. Both are shown because the APR is the number on a disclosure, and the effective rate is the one that matches what you pay.</p>
+    <p><strong>Payday loan.</strong> A flat fee per $100 borrowed, due on the next payday. The APR is <code>fee / 100 x 365 / days</code>. A fee of $15 per $100 for 14 days is 391.07% a year.</p>
+    <p>Limits: the model takes the fees and schedule as entered. It does not include interest on a card that the BNPL is paid from, a rollover or a renewal, or any tax. Figures are editable; check the lender's disclosure for the current fees.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/bnpl-true-cost">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

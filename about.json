@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Turns the fees on a buy-now-pay-later plan into an APR and effective annual rate",
+    "Counts upfront and late fees in the true cost of the plan",
+    "Shows each cash flow by day, from the lender payout to each installment",
+    "Payday loan mode: APR from the fee per $100 and the loan term",
+    "Flags a plan whose upfront fee is larger than the amount financed"
+  ],
+  "how": "BNPL: the periodic rate `r` solves `sum(cash flow_t / (1 + r)^t) = 0` by bisection, with day 0 receiving the amount financed less the upfront fee. APR = `r x 365 / days between payments`, and effective annual rate = `(1 + r)^(365 / days) - 1`. Payday: APR = `fee / 100 x 365 / days`.",
+  "topics": ["bnpl", "payday-loan", "apr-calculator", "buy-now-pay-later", "personal-finance"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "bnpl-true-cost",
+  "version": "1.0.0",
+  "description": "Turn 'just a small fee' into a real APR for buy-now-pay-later and payday loans.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/bnpl-true-cost/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}
